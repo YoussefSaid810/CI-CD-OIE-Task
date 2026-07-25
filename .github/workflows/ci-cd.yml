@@ -29,6 +29,12 @@ jobs:
           distribution: temurin
           cache: maven
 
+      - name: Print environment variables
+        run: |
+          echo "JAVA_VERSION=${{ env.JAVA_VERSION }}"
+          echo "REGISTRY=${{ env.REGISTRY }}"
+          echo "IMAGE_NAME=${{ env.IMAGE_NAME }}"
+
       - name: Maven Validate
         run: mvn -B -DskipTests=true validate
 
@@ -109,6 +115,14 @@ jobs:
         with:
           name: app-jar
           path: target/
+
+      - name: Print environment variables
+        run: |
+          echo "REGISTRY=${{ env.REGISTRY }}"
+          echo "IMAGE_NAME=${{ env.IMAGE_NAME }}"
+          echo "TAG_STAGING=${{ env.TAG_STAGING }}"
+          echo "TAG_SHA=${{ env.TAG_SHA }}"
+          echo "GITHUB_TOKEN is set: ${{ secrets.GITHUB_TOKEN != '' }}"
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
